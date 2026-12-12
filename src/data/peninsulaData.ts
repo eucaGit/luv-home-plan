@@ -17,8 +17,16 @@ export interface CompProperty {
   highSchool: string;
   lat: number;
   lng: number;
+  photo: string;
   tag?: 'subject' | 'neighbor-sale' | 'flat-benchmark' | 'hills-value';
   note: string;
+}
+
+export interface GalleryPhoto {
+  src: string;
+  title: string;
+  caption: string;
+  category: 'Exterior' | 'Waterfront' | 'Interior';
 }
 
 export const SUBJECT_PROPERTY = {
@@ -37,9 +45,49 @@ export const SUBJECT_PROPERTY = {
   estLow: 2_350_000,
   estHigh: 2_480_000,
   aspirationalTarget: 2_500_000,
+  heroPhoto: '/photos/rws-728.jpg',
   lat: 37.5307,
   lng: -122.2564,
 };
+
+export const SUBJECT_GALLERY: GalleryPhoto[] = [
+  {
+    src: '/photos/rws-728.jpg',
+    title: 'Twilight Architectural Facade',
+    caption: 'Tree-lined curb appeal in Beacon Shores with blossoming trees, picket fence & glowing two-story presence.',
+    category: 'Exterior',
+  },
+  {
+    src: '/photos/rws-728_int_14.jpg',
+    title: 'Private Waterfront Lagoon Deck',
+    caption: 'Sun-drenched expansive wood deck opening directly onto the tranquil Redwood Shores lagoon — a rare value driver.',
+    category: 'Waterfront',
+  },
+  {
+    src: '/photos/rws-728_int_03.jpg',
+    title: 'Soaring Vaulted Living Room',
+    caption: 'Cathedral ceilings, clerestory windows, brick fireplace & natural light that makes 1,510 sf feel dramatically larger.',
+    category: 'Interior',
+  },
+  {
+    src: '/photos/rws-728_int_06.jpg',
+    title: 'Open Family Room & Water Views',
+    caption: 'Seamless flow from the sunlit family lounge into the dining area and kitchen with direct sightlines to the lagoon.',
+    category: 'Interior',
+  },
+  {
+    src: '/photos/rws-728_int_07.jpg',
+    title: 'Granite Kitchen & Breakfast Bar',
+    caption: 'Warm wood cabinetry, granite counters, stainless appliances & sliding glass access right out to the waterfront deck.',
+    category: 'Interior',
+  },
+  {
+    src: '/photos/rws-728_int_15.jpg',
+    title: 'Resort-Style Waterfront Entertaining',
+    caption: 'Expansive outdoor lounge overlooking the waterway — exactly the lifestyle Peninsula buyers pay a premium for.',
+    category: 'Waterfront',
+  },
+];
 
 export const PENINSULA_COMPS: CompProperty[] = [
   // REDWOOD SHORES (94065)
@@ -58,12 +106,13 @@ export const PENINSULA_COMPS: CompProperty[] = [
     highSchool: 'Carlmont High',
     lat: 37.5307,
     lng: -122.2564,
+    photo: '/photos/rws-728.jpg',
     tag: 'subject',
-    note: 'Purchased $2.25M (Apr 2023). Well-kept 3bd/2.5ba home; strong staging & spring timing can push toward your $2.50M goal.',
+    note: 'Purchased $2.25M (Apr 2023). Vaulted ceilings & private lagoon deck; strong staging & spring timing can push toward $2.50M.',
   },
   {
     id: 'rws-742',
-    address: '742 Newport Cir (Neighbor · GAEA Sold)',
+    address: '742 Newport Cir (Neighbor · Sold)',
     city: 'redwood-shores',
     cityLabel: 'Redwood Shores',
     neighborhood: 'Beacon Shores',
@@ -77,6 +126,7 @@ export const PENINSULA_COMPS: CompProperty[] = [
     highSchool: 'Carlmont High',
     lat: 37.5313,
     lng: -122.2557,
+    photo: '/photos/rws-742.webp',
     tag: 'neighbor-sale',
     note: 'Listed $2.94M, closed $2.80M ($1,481/sf). Larger 4bd floor plan (+380 sf) w/ 1st-floor bedroom & private dock.',
   },
@@ -95,6 +145,7 @@ export const PENINSULA_COMPS: CompProperty[] = [
     highSchool: 'Carlmont High',
     lat: 37.5322,
     lng: -122.2546,
+    photo: '/photos/rws-860.jpg',
     note: 'Same 1,510 sf 3bd/2.5ba plan ($1,589/sf). Anchors the top of recent same-size sales on your circle.',
   },
   {
@@ -112,6 +163,7 @@ export const PENINSULA_COMPS: CompProperty[] = [
     highSchool: 'Carlmont High',
     lat: 37.5303,
     lng: -122.2569,
+    photo: '/photos/rws-716.jpg',
     note: 'Lagoon-front 1,510 sf comp ($1,457/sf). Shows why presentation & timing swing $200K+ on the same street.',
   },
   {
@@ -129,6 +181,7 @@ export const PENINSULA_COMPS: CompProperty[] = [
     highSchool: 'Carlmont High',
     lat: 37.5316,
     lng: -122.2551,
+    photo: '/photos/rws-756.jpg',
     note: 'Earlier 2026 waterfront comp with dock access ($1,439/sf).',
   },
 
@@ -148,8 +201,9 @@ export const PENINSULA_COMPS: CompProperty[] = [
     highSchool: 'Carlmont High',
     lat: 37.5038,
     lng: -122.2636,
+    photo: '/photos/sc-74cedar.jpg',
     tag: 'flat-benchmark',
-    note: 'Walkable White Oaks flat street! 4bd/3.5ba right inside a $3.5M target — flat play yard ideal for Aarav.',
+    note: 'Walkable flat street! 4bd/3.5ba right inside a $3.5M target — flat yard & easy Laurel St stroll ideal for Aarav.',
   },
   {
     id: 'sc-1030elm',
@@ -166,6 +220,7 @@ export const PENINSULA_COMPS: CompProperty[] = [
     highSchool: 'Carlmont High',
     lat: 37.5015,
     lng: -122.2586,
+    photo: '/photos/sc-1030elm.jpg',
     note: 'Prime flat lot near Laurel St ($1,729/sf). Shows how fiercely buyers pay for flat walkability even at 3bd.',
   },
   {
@@ -183,6 +238,7 @@ export const PENINSULA_COMPS: CompProperty[] = [
     highSchool: 'Carlmont High',
     lat: 37.4981,
     lng: -122.2752,
+    photo: '/photos/sc-2349eaton.jpg',
     note: 'Turnkey luxury 4bd/4.5ba near Eaton Park ($1,357/sf). Illustrates the $3.8M–$4.1M ceiling for large newer San Carlos flats.',
   },
   {
@@ -200,6 +256,7 @@ export const PENINSULA_COMPS: CompProperty[] = [
     highSchool: 'Carlmont High',
     lat: 37.5082,
     lng: -122.2711,
+    photo: '/photos/sc-26beverly.jpg',
     note: 'Lower-hill pocket close to Laurel St ($1,559/sf). Notice the ~$500K discount vs. prime flat streets.',
   },
   {
@@ -217,8 +274,9 @@ export const PENINSULA_COMPS: CompProperty[] = [
     highSchool: 'Carlmont High',
     lat: 37.4946,
     lng: -122.2842,
+    photo: '/photos/sc-76coronado.jpg',
     tag: 'hills-value',
-    note: 'Remodeled 4bd/3ba on double lot with panoramic views ($1,266/sf). Clear proof of the 15%–22% hillside price discount.',
+    note: 'Remodeled 4bd/3ba on double lot with panoramic views ($1,266/sf). Clear visual proof of the 15%–22% hillside discount.',
   },
 
   // BELMONT (94002 - CARLMONT HIGH)
@@ -237,8 +295,9 @@ export const PENINSULA_COMPS: CompProperty[] = [
     highSchool: 'Carlmont High',
     lat: 37.5152,
     lng: -122.2869,
+    photo: '/photos/bel-2304casabona.jpg',
     tag: 'flat-benchmark',
-    note: 'Classic Craftsman 4bd/3ba near Carlmont High ($1,205/sf). Nearly 2,900 sf right at a $3.5M budget.',
+    note: 'Storybook Craftsman 4bd/3ba near Carlmont High ($1,205/sf). Nearly 2,900 sf right at a $3.5M budget.',
   },
   {
     id: 'bel-2109cipriani',
@@ -255,6 +314,7 @@ export const PENINSULA_COMPS: CompProperty[] = [
     highSchool: 'Carlmont High',
     lat: 37.5236,
     lng: -122.2901,
+    photo: '/photos/bel-2109cipriani.jpg',
     note: 'Gentle/flat Cipriani 4bd/4ba ($1,333/sf). Strong value entry into Carlmont High well under $3.5M.',
   },
   {
@@ -272,7 +332,8 @@ export const PENINSULA_COMPS: CompProperty[] = [
     highSchool: 'Carlmont High',
     lat: 37.5067,
     lng: -122.3046,
-    note: 'Highly sought-after Hallmark 4bd/2.5ba ($1,390/sf). Quieter, wider streets with bay/canyon views; longer drive to 101.',
+    photo: '/photos/bel-2547somerset.jpg',
+    note: 'Sought-after Hallmark 4bd/2.5ba ($1,390/sf). Wider hill streets with canyon views; slightly longer drive to 101.',
   },
   {
     id: 'bel-3311haskins',
@@ -289,6 +350,7 @@ export const PENINSULA_COMPS: CompProperty[] = [
     highSchool: 'Carlmont High',
     lat: 37.5048,
     lng: -122.3092,
+    photo: '/photos/bel-3311haskins.jpg',
     note: '3,025 sf 4bd in Hallmark ($1,074/sf). Big space per dollar, trading off commute minutes & flat walkability.',
   },
   {
@@ -306,6 +368,7 @@ export const PENINSULA_COMPS: CompProperty[] = [
     highSchool: 'Carlmont High',
     lat: 37.5194,
     lng: -122.2994,
+    photo: '/photos/bel-1505solana.jpg',
     note: 'Updated 3,080 sf 4bd/3.5ba ($1,193/sf) showing late-2026 resilience for turnkey Carlmont High homes.',
   },
   {
@@ -323,6 +386,7 @@ export const PENINSULA_COMPS: CompProperty[] = [
     highSchool: 'Carlmont High',
     lat: 37.5293,
     lng: -122.2886,
+    photo: '/photos/bel-1209north.jpg',
     tag: 'hills-value',
     note: 'Steep-lot 4bd ($926/sf). Textbook illustration of how steep grade & limited flat yard heavily discount resale pricing.',
   },
@@ -343,8 +407,9 @@ export const PENINSULA_COMPS: CompProperty[] = [
     highSchool: 'Burlingame High',
     lat: 37.5829,
     lng: -122.3694,
+    photo: '/photos/bur-1324cortez.jpg',
     tag: 'flat-benchmark',
-    note: 'Fresh Dec 2026 sale! Rare flat 4bd/3ba in Easton Addition under $3.5M ($1,496/sf) — shows winter leverage in Burlingame.',
+    note: 'Fresh Dec 2026 sale! Rare flat 4bd/3ba in Easton Addition under $3.5M ($1,496/sf) — proves winter leverage in Burlingame.',
   },
   {
     id: 'bur-2104hale',
@@ -361,6 +426,7 @@ export const PENINSULA_COMPS: CompProperty[] = [
     highSchool: 'Burlingame High',
     lat: 37.5792,
     lng: -122.3752,
+    photo: '/photos/bur-2104hale.jpg',
     note: '2,730 sf 4bd/3ba closed Dec 2026 ($1,337/sf). Illustrates the realistic $3.6M–$3.8M sweet spot for larger Burlingame 4-beds.',
   },
   {
@@ -378,6 +444,7 @@ export const PENINSULA_COMPS: CompProperty[] = [
     highSchool: 'Burlingame High',
     lat: 37.5898,
     lng: -122.3788,
+    photo: '/photos/bur-1813ray.jpg',
     note: 'Turnkey Ray Park flat 4bd/3.5ba ($1,593/sf). Prime flat Burlingame turnkey inventory typically pushes $3.8M–$4.2M+.',
   },
   {
@@ -395,6 +462,7 @@ export const PENINSULA_COMPS: CompProperty[] = [
     highSchool: 'Burlingame High',
     lat: 37.5754,
     lng: -122.3642,
+    photo: '/photos/bur-1238bernal.jpg',
     note: 'Large 3,265 sf Easton Addition flat ($1,194/sf) close to Broadway & Burlingame Ave.',
   },
   {
@@ -412,8 +480,9 @@ export const PENINSULA_COMPS: CompProperty[] = [
     highSchool: 'Burlingame High',
     lat: 37.5738,
     lng: -122.3879,
+    photo: '/photos/bur-2920hillside.jpg',
     tag: 'hills-value',
-    note: '3,497 sf 4bd/4ba in Burlingame Hills ($1,072/sf). Gets ~1,000 extra sq ft vs. Ray Park flats at $300K less — classic Hills trade-off.',
+    note: '3,497 sf 4bd/4ba in Burlingame Hills ($1,072/sf). ~1,000 extra sq ft vs. Ray Park flats at $300K less — classic Hills trade-off.',
   },
   {
     id: 'bur-1612easton',
@@ -430,6 +499,7 @@ export const PENINSULA_COMPS: CompProperty[] = [
     highSchool: 'Burlingame High',
     lat: 37.5812,
     lng: -122.3671,
+    photo: '/photos/bur-1612easton.jpg',
     note: 'Walkable 2,017 sf Easton flat ($1,562/sf). Entry-tier Burlingame flat pricing starts ~$3.1M even for 3bd.',
   },
 ];

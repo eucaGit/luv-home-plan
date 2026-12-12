@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Calendar, Compass, CheckCircle2 } from 'lucide-react';
 
-type HorizonKey = 'spring-2027' | 'fall-2027' | 'horizon-2028';
+export type HorizonKey = 'spring-2027' | 'fall-2027' | 'horizon-2028';
 
 interface Phase {
   phase: string;
@@ -151,8 +151,12 @@ const ROADMAPS: Record<HorizonKey, { label: string; subtitle: string; phases: Ph
   },
 };
 
-export default function RoadmapTimeline() {
-  const [horizon, setHorizon] = useState<HorizonKey>('spring-2027');
+interface RoadmapProps {
+  horizon: HorizonKey;
+  setHorizon: (h: HorizonKey) => void;
+}
+
+export default function RoadmapTimeline({ horizon, setHorizon }: RoadmapProps) {
   const current = ROADMAPS[horizon];
 
   return (

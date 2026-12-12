@@ -221,18 +221,18 @@ export default function MonthlyPulseSection({ monthlyStatus, onSelectMonthlyStat
                 'Open to Touring 2–3 Homes',
                 'Exploring Spring 2027 Move',
               ].map((opt) => (
-                <a
+                <button
+                  type="button"
                   key={opt}
-                  href="#check-in"
                   onClick={() => onSelectMonthlyStatus(opt)}
-                  className={`px-3 py-1.5 rounded text-xs font-semibold transition ${
+                  className={`px-3 py-1.5 rounded text-xs font-semibold transition cursor-pointer ${
                     monthlyStatus === opt
                       ? 'bg-[#D4B272] text-[#1A2729]'
                       : 'bg-[#1A2729] text-[#D8E1E2] border border-[#3C5155] hover:border-[#D4B272]'
                   }`}
                 >
                   {opt}
-                </a>
+                </button>
               ))}
             </div>
           </div>

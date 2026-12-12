@@ -79,6 +79,17 @@ input[type='range'].gaea-slider-dark::-webkit-slider-thumb {
   z-index: 10;
 }
 
+.leaflet-tile-pane {
+  filter: saturate(0.72) contrast(0.98) sepia(0.08);
+}
+
+.custom-gaea-pin {
+  background: transparent !important;
+  border: none !important;
+  width: auto !important;
+  height: auto !important;
+}
+
 .leaflet-popup-content-wrapper {
   border-radius: 6px;
   border: 1px solid #E5DEC9;

@@ -4,14 +4,20 @@ import { ArrowRightLeft, KeyRound, Home, AlertCircle, CheckCircle2 } from 'lucid
 interface Props {
   sellPrice: number;
   targetBudget: number;
+  activePath: 'buy-first' | 'sell-first';
+  setActivePath: (v: 'buy-first' | 'sell-first') => void;
 }
 
 function fmtK(v: number) {
   return `$${Math.round(v / 1000).toLocaleString()}K`;
 }
 
-export default function BuyVsSellSimulator({ sellPrice, targetBudget }: Props) {
-  const [activePath, setActivePath] = useState<'buy-first' | 'sell-first'>('buy-first');
+export default function BuyVsSellSimulator({
+  sellPrice,
+  targetBudget,
+  activePath,
+  setActivePath,
+}: Props) {
   const [bridgeMonths, setBridgeMonths] = useState<number>(3);
   const [interimMode, setInterimMode] = useState<'rent-back' | 'short-term'>('rent-back');
   const [rentalMonths, setRentalMonths] = useState<number>(3);
